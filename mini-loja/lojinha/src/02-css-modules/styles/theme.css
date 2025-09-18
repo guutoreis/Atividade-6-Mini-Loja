@@ -1,0 +1,89 @@
+/*  TEMA CLARO (DEFAULT)  */
+:root {
+  /* Cores principais */
+  --color-primary: #007bff;
+  --color-secondary: #6c757d;
+  --color-success: #28a745;
+  --color-danger: #dc3545;
+  --color-warning: #ffc107;
+  --color-info: #17a2b8;
+  
+  /* Cores de fundo e texto */
+  --color-background: #ffffff;
+  --color-surface: #f8f9fa;
+  --color-text: #212529;
+  --color-text-muted: #6c757d;
+  --color-border: #dee2e6;
+  
+  /* Sombras */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/*  TEMA ESCURO  */
+[data-theme="dark"] {
+  --color-background: #121212;
+  --color-surface: #1e1e1e;
+  --color-text: #e1e1e1;
+  --color-text-muted: #a0a0a0;
+  --color-border: #2d2d2d;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+/*  CLASSES UTILITÁRIAS PARA TEMAS  */
+
+/* Text colors */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-success { color: var(--color-success); }
+.text-danger { color: var(--color-danger); }
+.text-warning { color: var(--color-warning); }
+.text-info { color: var(--color-info); }
+
+/* Background colors */
+.bg-primary { background-color: var(--color-primary); }
+.bg-secondary { background-color: var(--color-secondary); }
+.bg-success { background-color: var(--color-success); }
+.bg-danger { background-color: var(--color-danger); }
+.bg-warning { background-color: var(--color-warning); }
+.bg-info { background-color: var(--color-info); }
+
+/* Surface colors */
+.bg-surface { background-color: var(--color-surface); }
+.bg-background { background-color: var(--color-background); }
+
+/* Border colors */
+.border-primary { border-color: var(--color-primary); }
+.border-secondary { border-color: var(--color-secondary); }
+.border-surface { border-color: var(--color-border); }
+
+/*  TRANSITIONS  */
+.theme-transition {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/*  ACESSIBILIDADE===== */
+@media (prefers-color-scheme: dark) {
+  /* Se o usuário prefere tema escuro no sistema, aplica automaticamente */
+  :root:not([data-theme="light"]) {
+    --color-background: #121212;
+    --color-surface: #1e1e1e;
+    --color-text: #e1e1e1;
+    --color-text-muted: #a0a0a0;
+    --color-border: #2d2d2d;
+  }
+}
+
+/*  PRINT STYLES  */
+@media print {
+  [data-theme] {
+    --color-background: white !important;
+    --color-surface: white !important;
+    --color-text: black !important;
+    --color-border: #ddd !important;
+  }
+}
